@@ -111,7 +111,7 @@ router.post("/:id/send", adminAuth, async (req, res) => {
               subtitle: campaign.name,
               description: emailChannel.body,
               ctaText: "SHOP THE SALE",
-              ctaLink: "https://seabite.co.in/products"
+              ctaLink: `${(process.env.FRONTEND_URL || "https://www.seabite.live").replace(/\/$/, "")}/products`
             }
           );
           sentCount += result?.success || emailUsers.length;

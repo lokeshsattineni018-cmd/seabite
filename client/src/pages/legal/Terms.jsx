@@ -55,7 +55,7 @@ export default function Terms() {
       <Helmet>
         <title>Terms & Conditions | SeaBite</title>
         <meta name="description" content="Read SeaBite's terms of service covering orders, payments, delivery, cancellations, and user responsibilities. Governed by Indian law." />
-        <link rel="canonical" href="https://seabite.co.in/terms" />
+        <link rel="canonical" href="https://www.seabite.live/terms" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Terms & Conditions | SeaBite" />
       </Helmet>

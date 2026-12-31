@@ -69,8 +69,8 @@ export default function Footer() {
               <a href="tel:+919866635566" style={{ display: "flex", alignItems: "center", gap: "8px", color: "#374947", textDecoration: "none", fontSize: "13px" }}>
                 <FiPhone size={13} color="#5BBFB5" /> +91 98666 35566
               </a>
-              <a href="mailto:support@seabite.co.in" style={{ display: "flex", alignItems: "center", gap: "8px", color: "#374947", textDecoration: "none", fontSize: "13px" }}>
-                <FiMail size={13} color="#5BBFB5" /> support@seabite.co.in
+              <a href="mailto:support@seabite.live" style={{ display: "flex", alignItems: "center", gap: "8px", color: "#374947", textDecoration: "none", fontSize: "13px" }}>
+                <FiMail size={13} color="#5BBFB5" /> support@seabite.live
               </a>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#374947", fontSize: "13px" }}>
                 <FiMapPin size={13} color="#5BBFB5" /> Mogalthur, 534281, Andhra Pradesh, India

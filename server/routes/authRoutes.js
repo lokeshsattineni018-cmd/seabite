@@ -9,6 +9,7 @@ import {
 import { protect } from "../middleware/authMiddleware.js";
 import { sendOtpEmail, sendAuthEmail } from "../utils/emailService.js";
 import { authLimiter } from "../middleware/rateLimiter.js";
+import { ensureCsrfToken } from "../middleware/csrfMiddleware.js";
 import { validate, loginSchema, signupSchema, resetPasswordSchema } from "../middleware/validationMiddleware.js";
 
 import OTP from "../models/OTP.js";
@@ -39,6 +40,7 @@ router.post("/login", authLimiter, validate(loginSchema), async (req, res) => {
         role: user.role,
         isSuperAdmin: !!user.isSuperAdmin,
       };
+      ensureCsrfToken(req.session);
       res.json({
         user: {
           _id: user._id,
@@ -196,6 +198,7 @@ router.post("/verify-otp-signup", authLimiter, validate(signupSchema), async (re
         role: user.role,
         isSuperAdmin: !!user.isSuperAdmin,
       };
+      ensureCsrfToken(req.session);
       
       // 📧 Send Welcome Email
       try {

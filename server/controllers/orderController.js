@@ -81,7 +81,7 @@ export const createOrder = async (req, res) => {
                 // Low Stock Alert (Non-blocking)
                 const threshold = product.stockThreshold || 5;
                 if (product.countInStock <= threshold) {
-                    const adminEmail = process.env.ADMIN_EMAIL || "official@seabite.co.in";
+                    const adminEmail = process.env.ADMIN_EMAIL || "official@seabite.live";
                     sendInventoryAlertEmail(adminEmail, product.name, product.countInStock).catch(e => 
                         logger.error("Inventory Alert Failed", { error: e.message, productId: product._id })
                     );

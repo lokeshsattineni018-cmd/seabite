@@ -19,7 +19,7 @@ const settingsSchema = new mongoose.Schema({
     // 🟢 General
     storeName: { type: String, default: "SeaBite" },
     contactPhone: { type: String, default: "+91 98765 43210" },
-    contactEmail: { type: String, default: "support@seabite.in" },
+    contactEmail: { type: String, default: "support@seabite.live" },
     logoUrl: { type: String, default: "/logo.png" },
 
     // 🟢 Finance

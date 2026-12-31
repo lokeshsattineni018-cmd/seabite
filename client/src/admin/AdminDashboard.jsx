@@ -151,7 +151,7 @@ export default function AdminDashboard() {
   // 🚨 Real-time Frustration Monitor & Fleet
   useEffect(() => {
     const socketUrl = import.meta.env.VITE_API_URL || "";
-    const isProduction = socketUrl.includes('vercel.app') || window.location.hostname.includes('seabite.co.in') || import.meta.env.PROD;
+    const isProduction = socketUrl.includes('vercel.app') || window.location.hostname.includes('seabite.live') || import.meta.env.PROD;
     
     if (isProduction) return; // Prevent socket connection spam on Vercel/Production
 

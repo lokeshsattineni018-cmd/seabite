@@ -5,4 +5,4 @@ Disallow: /profile
 Disallow: /orders
 Disallow: /checkout
 
-Sitemap: https://seabite.co.in/sitemap.xml
+Sitemap: https://www.seabite.live/sitemap.xml

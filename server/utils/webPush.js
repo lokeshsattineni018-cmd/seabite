@@ -13,7 +13,7 @@ if (!vapidPublicKey || !vapidPrivateKey) {
 }
 
 webpush.setVapidDetails(
-  "mailto:support@seabite.co.in",
+  "mailto:support@seabite.live",
   vapidPublicKey,
   vapidPrivateKey
 );

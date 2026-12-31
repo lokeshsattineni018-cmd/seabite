@@ -1,1 +1,1 @@
-Live Link:https://www.seabite.co.in/
+Live Link:https://www.seabite.live/

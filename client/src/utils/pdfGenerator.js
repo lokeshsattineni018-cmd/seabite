@@ -196,7 +196,7 @@ export const generateInvoicePDF = async (order) => {
 
     doc.setTextColor(...primaryColor);
     doc.setFont("helvetica", "bold");
-    doc.text("www.seabite.co.in", 196, 284, { align: "right" });
+    doc.text("www.seabite.live", 196, 284, { align: "right" });
 
     // Save
     doc.save(`SeaBite_Invoice_${order.orderId}.pdf`);

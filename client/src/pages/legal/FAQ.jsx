@@ -82,7 +82,7 @@ export default function FAQ() {
       <Helmet>
         <title>FAQ | SeaBite - Freshness, Delivery & Order Questions Answered</title>
         <meta name="description" content="Got questions about SeaBite? Find answers about our freshness guarantee, delivery timelines, cancellations, and chemical-free seafood sourcing." />
-        <link rel="canonical" href="https://seabite.co.in/faq" />
+        <link rel="canonical" href="https://www.seabite.live/faq" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="SeaBite FAQ" />
         <meta name="twitter:description" content="Everything you need to know about SeaBite freshness and service." />

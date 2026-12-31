@@ -7,6 +7,7 @@ import axios from "axios";
 import { logActivity } from "../utils/activityLogger.js";
 import logger from "../utils/logger.js";
 import geoip from "geoip-lite";
+import { ensureCsrfToken } from "../middleware/csrfMiddleware.js";
 
 
 const rawServerClientId = process.env.GOOGLE_CLIENT_ID;
@@ -105,13 +106,16 @@ export const googleLogin = async (req, res) => {
       return res.status(500).json({ message: "Server Session Error" });
     }
 
+    req.session.userId = user._id;
+    req.session.role = user.role;
     req.session.user = {
-      id: user._id,
+      id: user._id.toString(),
       name: user.name,
       email: user.email,
       role: user.role,
       isSuperAdmin: !!user.isSuperAdmin,
     };
+    ensureCsrfToken(req.session);
 
     console.log("💾 Saving session for user:", user.email);
     req.session.save(async (err) => {

@@ -49,7 +49,7 @@ export default function Contact() {
       <Helmet>
         <title>Contact Us | SeaBite</title>
         <meta name="description" content="Get in touch with SeaBite for any queries, order tracking, or support." />
-        <link rel="canonical" href="https://seabite.co.in/contact" />
+        <link rel="canonical" href="https://www.seabite.live/contact" />
       </Helmet>
       <style>{FONTS}{`
         .contact-root * { box-sizing: border-box; }
@@ -204,8 +204,8 @@ export default function Contact() {
                     <p style={{ fontSize: "14px", color: "#4A6572", lineHeight: "1.6", margin: "0 0 16px" }}>
                       We aim to reply within 2 hours.
                     </p>
-                    <a href="mailto:support@seabite.co.in" style={{ fontSize: "16px", fontWeight: "800", color: "#1A2B35", textDecoration: "none" }}>
-                      support@seabite.co.in
+                    <a href="mailto:support@seabite.live" style={{ fontSize: "16px", fontWeight: "800", color: "#1A2B35", textDecoration: "none" }}>
+                      support@seabite.live
                     </a>
                   </div>
                 </div>

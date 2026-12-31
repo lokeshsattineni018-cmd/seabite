@@ -19,19 +19,19 @@ const PREDEFINED_TEMPLATES = [
     {
         name: "Welcome Promo",
         subject: "🌊 Welcome to SeaBite! Your 15% discount code inside",
-        message: "Ahoy there!\n\nWelcome to SeaBite - your destination for the freshest coastal catch. To celebrate your arrival, we have generated a special 15% discount coupon for your first order!\n\nUse Code: WELCOME15 at checkout.\n\nBrowse our fresh selection of Pomfrets, Crabs, and Premium Tiger Prawns at https://seabite.co.in/products\n\nBest Catch,\nThe SeaBite Captain",
+        message: "Ahoy there!\n\nWelcome to SeaBite - your destination for the freshest coastal catch. To celebrate your arrival, we have generated a special 15% discount coupon for your first order!\n\nUse Code: WELCOME15 at checkout.\n\nBrowse our fresh selection of Pomfrets, Crabs, and Premium Tiger Prawns at https://www.seabite.live/products\n\nBest Catch,\nThe SeaBite Captain",
         imageUrl: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
     },
     {
         name: "Abandoned Cart Offer",
         subject: "⚓ Your fresh catch is still waiting! Get 5% extra off now",
-        message: "Ahoy!\n\nWe noticed you left some of the finest premium coastal seafood in your cart. Our docks are running busy, and these catches won't wait forever!\n\nComplete your checkout in the next 15 minutes and use Code: SEABITE5 to unlock an extra 5% discount.\n\nFinish your order at: https://seabite.co.in/checkout\n\nFair winds,\nSeaBite Crew",
+        message: "Ahoy!\n\nWe noticed you left some of the finest premium coastal seafood in your cart. Our docks are running busy, and these catches won't wait forever!\n\nComplete your checkout in the next 15 minutes and use Code: SEABITE5 to unlock an extra 5% discount.\n\nFinish your order at: https://www.seabite.live/checkout\n\nFair winds,\nSeaBite Crew",
         imageUrl: "https://images.unsplash.com/photo-1553618551-fba689030290?auto=format&fit=crop&w=800&q=80"
     },
     {
         name: "Weekend Docks Special",
         subject: "🚢 Fresh Weekend Catch: Order by Friday night for Saturday Morning delivery!",
-        message: "Ahoy SeaBite Member!\n\nOur boats have just returned to the docks with a premium catch of crabs, pomfret, and whole-cleaned prawns. \n\nPlace your order by Friday 10 PM IST to guarantee premium same-day delivery on Saturday morning.\n\nOrder fresh now at: https://seabite.co.in/products\n\nSeaBite Docks Team",
+        message: "Ahoy SeaBite Member!\n\nOur boats have just returned to the docks with a premium catch of crabs, pomfret, and whole-cleaned prawns. \n\nPlace your order by Friday 10 PM IST to guarantee premium same-day delivery on Saturday morning.\n\nOrder fresh now at: https://www.seabite.live/products\n\nSeaBite Docks Team",
         imageUrl: "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=800&q=80"
     },
     {
@@ -43,25 +43,25 @@ const PREDEFINED_TEMPLATES = [
     {
         name: "Holiday Feast Special",
         subject: "🦐 Host the Perfect Feast: Pre-order Tiger Prawns & Mud Crabs for Holidays!",
-        message: "Dear SeaBite Customer,\n\nThe holidays are around the corner, and nothing brings family together like a premium coastal feast! \n\nAvoid the last-minute market rush. Pre-order our extra-large Tiger Prawns, Jumbo Mud Crabs, and fresh Sea Seabass today to lock in delivery for your festive weekend.\n\nPre-order your holiday feast now: https://seabite.co.in/products\n\nSeason's Greetings,\nSeaBite Docks Team",
+        message: "Dear SeaBite Customer,\n\nThe holidays are around the corner, and nothing brings family together like a premium coastal feast! \n\nAvoid the last-minute market rush. Pre-order our extra-large Tiger Prawns, Jumbo Mud Crabs, and fresh Sea Seabass today to lock in delivery for your festive weekend.\n\nPre-order your holiday feast now: https://www.seabite.live/products\n\nSeason's Greetings,\nSeaBite Docks Team",
         imageUrl: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80"
     },
     {
         name: "Pomfret Flash Sale",
         subject: "⚡ Flash Sale: 20% Off Fresh White Pomfret (Next 3 Hours Only!)",
-        message: "Ahoy!\n\nWe have a surplus catch of premium White Pomfret fresh off the boats this afternoon! For the next 3 hours only, enjoy an exclusive 20% discount on Pomfret.\n\nUse Code: FLASH20 at checkout.\n\nOrder before stock runs out: https://seabite.co.in/products\n\nHappy cooking,\nSeaBite Crew",
+        message: "Ahoy!\n\nWe have a surplus catch of premium White Pomfret fresh off the boats this afternoon! For the next 3 hours only, enjoy an exclusive 20% discount on Pomfret.\n\nUse Code: FLASH20 at checkout.\n\nOrder before stock runs out: https://www.seabite.live/products\n\nHappy cooking,\nSeaBite Crew",
         imageUrl: "https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=800&q=80"
     },
     {
         name: "Loyalty Points Reminder",
         subject: "🌟 You have unused SeaBite Loyalty Points waiting to be redeemed!",
-        message: "Ahoy!\n\nDid you know you have accrued Loyalty Points from your previous orders? These points can be applied directly at checkout to save money on your next fresh catch!\n\nEvery point gives you discount credits on your order. Redeem them before they expire on your next check-out.\n\nCheck your points balance & shop now: https://seabite.co.in/products\n\nFair winds,\nSeaBite Loyalty Team",
+        message: "Ahoy!\n\nDid you know you have accrued Loyalty Points from your previous orders? These points can be applied directly at checkout to save money on your next fresh catch!\n\nEvery point gives you discount credits on your order. Redeem them before they expire on your next check-out.\n\nCheck your points balance & shop now: https://www.seabite.live/products\n\nFair winds,\nSeaBite Loyalty Team",
         imageUrl: "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=800&q=80"
     },
     {
         name: "Review Reward Request",
         subject: "🐟 How was your recent catch? Let us know and get ₹100 Wallet Credit!",
-        message: "Ahoy!\n\nWe hope you enjoyed your recent SeaBite delivery! As a community-focused platform, your honest review means the world to us and our local fishermen.\n\nSubmit a review for your recent purchase, and we will credit ₹100 directly to your SeaBite Wallet to use on your next order!\n\nWrite a review now: https://seabite.co.in/products\n\nThank you for support,\nSeaBite Docks Team",
+        message: "Ahoy!\n\nWe hope you enjoyed your recent SeaBite delivery! As a community-focused platform, your honest review means the world to us and our local fishermen.\n\nSubmit a review for your recent purchase, and we will credit ₹100 directly to your SeaBite Wallet to use on your next order!\n\nWrite a review now: https://www.seabite.live/products\n\nThank you for support,\nSeaBite Docks Team",
         imageUrl: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     }
 ];

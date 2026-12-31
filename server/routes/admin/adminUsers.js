@@ -604,7 +604,7 @@ router.post("/marketing/email-blast", adminAuth, async (req, res) => {
       description: unescapedMessage,
       image: imageUrl || undefined,
       ctaText: "Shop Fresh Catch",
-      ctaLink: "https://seabite.co.in/products"
+      ctaLink: `${(process.env.FRONTEND_URL || "https://www.seabite.live").replace(/\/$/, "")}/products`
     };
 
     for (const chunk of userChunks) {

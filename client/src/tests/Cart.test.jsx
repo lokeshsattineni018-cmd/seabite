@@ -1,9 +1,25 @@
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import axios from 'axios';
 import CartSidebar from '../components/layout/CartSidebar';
 import { CartContext } from '../context/CartContext';
+import { AuthContext } from '../context/AuthContext';
 import { ThemeContext } from '../context/ThemeContext';
 import { BrowserRouter } from 'react-router-dom';
+
+vi.mock('axios', () => ({
+    default: {
+        get: vi.fn().mockResolvedValue({ data: [] }),
+        post: vi.fn().mockResolvedValue({ data: {} }),
+    },
+}));
+
+const mockAuthContext = {
+    user: null,
+    status: 'unauthenticated',
+    setUser: vi.fn(),
+    refreshMe: vi.fn(),
+};
 
 // Mock Framer Motion to avoid animation issues in test
 vi.mock('framer-motion', () => {
@@ -25,6 +41,11 @@ vi.mock('framer-motion', () => {
 });
 
 describe('CartSidebar UI', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        axios.get.mockResolvedValue({ data: [] });
+    });
+
     it('renders "empty cart" message when no items', () => {
         const mockContext = {
             cartCount: 0,
@@ -40,11 +61,13 @@ describe('CartSidebar UI', () => {
 
         render(
             <ThemeContext.Provider value={{ isDarkMode: false }}>
-                <CartContext.Provider value={mockContext}>
-                    <BrowserRouter>
-                        <CartSidebar onClose={vi.fn()} />
-                    </BrowserRouter>
-                </CartContext.Provider>
+                <AuthContext.Provider value={mockAuthContext}>
+                    <CartContext.Provider value={mockContext}>
+                        <BrowserRouter>
+                            <CartSidebar onClose={vi.fn()} />
+                        </BrowserRouter>
+                    </CartContext.Provider>
+                </AuthContext.Provider>
             </ThemeContext.Provider>
         );
 
@@ -68,11 +91,13 @@ describe('CartSidebar UI', () => {
 
         render(
             <ThemeContext.Provider value={{ isDarkMode: false }}>
-                <CartContext.Provider value={mockContext}>
-                    <BrowserRouter>
-                        <CartSidebar onClose={vi.fn()} />
-                    </BrowserRouter>
-                </CartContext.Provider>
+                <AuthContext.Provider value={mockAuthContext}>
+                    <CartContext.Provider value={mockContext}>
+                        <BrowserRouter>
+                            <CartSidebar onClose={vi.fn()} />
+                        </BrowserRouter>
+                    </CartContext.Provider>
+                </AuthContext.Provider>
             </ThemeContext.Provider>
         );
 

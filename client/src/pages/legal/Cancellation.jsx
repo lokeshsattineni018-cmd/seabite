@@ -57,7 +57,7 @@ export default function Cancellation() {
       <Helmet>
         <title>Cancellation & Refund Policy | SeaBite</title>
         <meta name="description" content="SeaBite's cancellation and refund policy. Cancel before shipment for a full refund. Quality issues resolved within 5-7 business days." />
-        <link rel="canonical" href="https://seabite.co.in/cancellation" />
+        <link rel="canonical" href="https://www.seabite.live/cancellation" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Cancellation & Refund Policy | SeaBite" />
       </Helmet>

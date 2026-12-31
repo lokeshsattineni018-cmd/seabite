@@ -400,7 +400,7 @@ export default function AdminMessages() {
                                     <button 
                                       key={prod._id}
                                       onClick={() => {
-                                        const origin = window.location.origin.includes("localhost") ? "https://www.seabite.co.in" : window.location.origin;
+                                        const origin = window.location.origin.includes("localhost") ? "https://www.seabite.live" : window.location.origin;
                                         const url = `${origin}/products/${prod.slug || slugify(prod.name)}`;
                                         setReplyText(prev => prev + `\n\n📦 PRODUCT RECOMMENDATION:\nCheck out our fresh ${prod.name} here: ${url}`);
                                         setShowProductDropdown(false);
@@ -429,7 +429,7 @@ export default function AdminMessages() {
                         onClick={() => {
                           const amount = prompt("Enter total amount for checkout link:", "1000");
                           if (amount) {
-                            const origin = window.location.origin.includes("localhost") ? "https://www.seabite.co.in" : window.location.origin;
+                            const origin = window.location.origin.includes("localhost") ? "https://www.seabite.live" : window.location.origin;
                             setReplyText(prev => prev + `\n\n🔗 FAST CHECKOUT LINK:\nComplete your payment of ₹${amount} here: ${origin}/checkout?direct=true&amount=${amount}\n(Link secure & valid for 24h)`);
                           }
                         }}

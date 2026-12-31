@@ -608,7 +608,7 @@ export default function ProductDetails() {
     if (imagePath.startsWith("http")) return imagePath;
     const cleanPath = imagePath.startsWith("/") ? imagePath : `/${imagePath}`;
     const pathWithUploads = cleanPath.startsWith("/uploads") ? cleanPath : `/uploads${cleanPath}`;
-    const base = API_URL || (typeof window !== "undefined" ? window.location.origin : "https://seabite.co.in");
+    const base = API_URL || (typeof window !== "undefined" ? window.location.origin : "https://www.seabite.live");
     return `${base}${pathWithUploads}`;
   };
 
@@ -968,12 +968,12 @@ export default function ProductDetails() {
         <Helmet>
           <title>{product.name} | SeaBite - Fresh Seafood Delivery</title>
           <meta name="description" content={`Buy fresh ${product.name} online from SeaBite. ${product.desc?.slice(0, 120) || product.description?.slice(0, 120) || "Sourced daily from the coast, delivered fresh to your door. Chemical-free and 100% traceable."}`} />
-          <link rel="canonical" href={`https://seabite.co.in/products/${slugify(product.name)}`} />
+          <link rel="canonical" href={`https://www.seabite.live/products/${slugify(product.name)}`} />
           <meta property="og:title" content={`${product.name} | SeaBite`} />
           <meta property="og:description" content={product.desc?.slice(0, 160) || product.description?.slice(0, 160) || "Fresh coastal seafood from SeaBite."} />
           <meta property="og:image" content={getFullImageUrl(product.image)} />
           <meta property="og:type" content="product" />
-          <meta property="og:url" content={`https://seabite.co.in/products/${slugify(product.name)}`} />
+          <meta property="og:url" content={`https://www.seabite.live/products/${slugify(product.name)}`} />
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content={`${product.name} | SeaBite`} />
           <meta name="twitter:description" content={product.desc?.slice(0, 120) || product.description?.slice(0, 120) || "Fresh coastal seafood from SeaBite."} />
@@ -995,7 +995,7 @@ export default function ProductDetails() {
               "priceValidUntil": new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
               "itemCondition": "https://schema.org/NewCondition",
               "availability": product?.stock === "out" ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
-              "url": `https://seabite.co.in/products/${slugify(product.name)}`,
+              "url": `https://www.seabite.live/products/${slugify(product.name)}`,
               "seller": { "@type": "Organization", "name": "SeaBite Fresh Seafood" },
               "shippingDetails": {
                 "@type": "OfferShippingDetails",

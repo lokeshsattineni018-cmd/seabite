@@ -11,19 +11,19 @@ if (!resend) {
   console.log("✅ [EMAIL SERVICE] Initialized with API Key:", process.env.RESEND_API_KEY.substring(0, 5) + "...");
 }
 
-const OFFICIAL_SENDER = 'SeaBite Fresh Catch <notifications@seabite.co.in>';
-const ORDERS_SENDER = 'SeaBite Orders <orders@seabite.co.in>';
+const OFFICIAL_SENDER = 'SeaBite Fresh Catch <notifications@seabite.live>';
+const ORDERS_SENDER = 'SeaBite Orders <orders@seabite.live>';
 
-const LOGO_URL = process.env.LOGO_URL || "https://www.seabite.co.in/logo.png";
-const API_URL = process.env.VITE_API_URL || "https://seabite.co.in";
+const FRONTEND_URL = (process.env.FRONTEND_URL || "https://www.seabite.live").replace(/\/$/, "");
+const LOGO_URL = process.env.LOGO_URL || `${FRONTEND_URL}/logo.png`;
 
 const getEmailImageUrl = (path) => {
   if (!path || typeof path !== 'string') return "https://placehold.co/400?text=No+Image";
   if (path.startsWith("http")) return path;
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
   return cleanPath.startsWith("/uploads")
-    ? `${API_URL}${cleanPath}`
-    : `${API_URL}/uploads${cleanPath}`;
+    ? `${FRONTEND_URL}${cleanPath}`
+    : `${FRONTEND_URL}/uploads${cleanPath}`;
 };
 
 const logEmailError = (type, error, context) => {
@@ -42,7 +42,7 @@ const getEmailAssetUrl = (filename) => {
     const url = new URL(LOGO_URL);
     return `${url.origin}/${filename}`;
   } catch (e) {
-    return `https://www.seabite.co.in/${filename}`;
+    return `${FRONTEND_URL}/${filename}`;
   }
 };
 
@@ -130,7 +130,7 @@ const emailWrapper = (content, preheader = "Your catch is confirmed — fresh fr
         <tr>
           <td style="padding:24px 40px 36px 40px; background-color:#FAF8F3;" align="center">
             <p style="margin:0 0 4px 0; font-size:12px; color:#A3ACA9;">Caught fresh. Delivered cold. Every single time.</p>
-            <p style="margin:0; font-size:11.5px; color:#C2CAC7;">SeaBite &middot; Bhimavaram &middot; <a href="${API_URL}/faq" style="color:#7A8785; text-decoration:underline;">Help &amp; FAQs</a></p>
+            <p style="margin:0; font-size:11.5px; color:#C2CAC7;">SeaBite &middot; Bhimavaram &middot; <a href="${FRONTEND_URL}/faq" style="color:#7A8785; text-decoration:underline;">Help &amp; FAQs</a></p>
           </td>
         </tr>
         `}
@@ -212,7 +212,7 @@ export const sendAuthEmail = async (email, name, isNewUser = false) => {
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${API_URL}" style="${btnStyle}">Explore Daily Catch &rarr;</a>
+              <a href="${FRONTEND_URL}" style="${btnStyle}">Explore Daily Catch &rarr;</a>
             </td>
           </tr>
         </table>
@@ -269,7 +269,7 @@ export const sendAuthEmail = async (email, name, isNewUser = false) => {
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${API_URL}" style="${btnStyle}">Go to SeaBite &rarr;</a>
+              <a href="${FRONTEND_URL}" style="${btnStyle}">Go to SeaBite &rarr;</a>
             </td>
           </tr>
         </table>
@@ -283,9 +283,9 @@ export const sendAuthEmail = async (email, name, isNewUser = false) => {
             <p style="margin:0 0 6px 0; font-size:12px; color:#8B9591; font-weight:600;">SeaBite &middot; Mogalthur, 534281, West Godavari, AP</p>
             <p style="margin:0 0 12px 0; font-size:11.5px; color:#9AA6A3;">&copy; 2026 SeaBite. All rights reserved.</p>
             <p style="margin:0; font-size:11.5px; color:#9AA6A3;">
-              <a href="${API_URL}/privacy" style="color:#7A8785; text-decoration:none;">Privacy Policy</a> &nbsp;&middot;&nbsp; 
-              <a href="${API_URL}/terms" style="color:#7A8785; text-decoration:none;">Terms of Service</a> &nbsp;&middot;&nbsp; 
-              <a href="${API_URL}/support" style="color:#7A8785; text-decoration:none;">Contact Support</a>
+              <a href="${FRONTEND_URL}/privacy" style="color:#7A8785; text-decoration:none;">Privacy Policy</a> &nbsp;&middot;&nbsp; 
+              <a href="${FRONTEND_URL}/terms" style="color:#7A8785; text-decoration:none;">Terms of Service</a> &nbsp;&middot;&nbsp; 
+              <a href="${FRONTEND_URL}/contact" style="color:#7A8785; text-decoration:none;">Contact Support</a>
             </p>
           </td>
         </tr>
@@ -455,7 +455,7 @@ export const sendOrderPlacedEmail = async (email, name, orderId, total, items, p
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${API_URL}/orders/${orderId}" style="${btnStyle}">Track Your Shipment &rarr;</a>
+              <a href="${FRONTEND_URL}/orders/${orderId}" style="${btnStyle}">Track Your Shipment &rarr;</a>
             </td>
           </tr>
         </table>
@@ -618,7 +618,7 @@ export const sendStatusUpdateEmail = async (email, name, orderId, status, items 
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${API_URL}/orders/${orderId}" style="${btnStyle}">Track Order Delivery &rarr;</a>
+              <a href="${FRONTEND_URL}/orders/${orderId}" style="${btnStyle}">Track Order Delivery &rarr;</a>
             </td>
           </tr>
         </table>
@@ -682,7 +682,7 @@ export const sendMarketingEmail = async (email, name, subject, body) => {
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${API_URL}" style="${btnStyle}">Shop Fresh Catches &rarr;</a>
+              <a href="${FRONTEND_URL}" style="${btnStyle}">Shop Fresh Catches &rarr;</a>
             </td>
           </tr>
         </table>
@@ -769,7 +769,7 @@ export const sendWaitlistEmail = async (email, name, productName, productImage) 
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${API_URL}/products" style="${btnStyle}">Buy Now &rarr;</a>
+              <a href="${FRONTEND_URL}/products" style="${btnStyle}">Buy Now &rarr;</a>
             </td>
           </tr>
         </table>
@@ -1081,7 +1081,7 @@ export const sendAbandonedCartEmail = async (email, name, cartItems, couponCode 
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${API_URL}/cart" style="${btnStyle}">Resume Checkout &rarr;</a>
+              <a href="${FRONTEND_URL}/cart" style="${btnStyle}">Resume Checkout &rarr;</a>
             </td>
           </tr>
         </table>
@@ -1169,7 +1169,7 @@ export const sendWinBackEmail = async (email, name, couponCode) => {
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${API_URL}" style="${btnStyle}">Redeem Welcome Offer &rarr;</a>
+              <a href="${FRONTEND_URL}" style="${btnStyle}">Redeem Welcome Offer &rarr;</a>
             </td>
           </tr>
         </table>
@@ -1262,7 +1262,7 @@ export const sendLoyaltyCreditEmail = async (email, name, amount, reason) => {
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${API_URL}/profile" style="${btnStyle}">Check Wallet Balance &rarr;</a>
+              <a href="${FRONTEND_URL}/profile" style="${btnStyle}">Check Wallet Balance &rarr;</a>
             </td>
           </tr>
         </table>
@@ -1338,7 +1338,7 @@ export const sendInventoryAlertEmail = async (adminEmail, productName, stockCoun
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="border-radius:12px; background:linear-gradient(135deg, #C53030 0%, #9B2C2C 100%);">
-              <a href="${API_URL}/admin/products" style="${btnStyle}">Manage Inventory Catalog &rarr;</a>
+              <a href="${FRONTEND_URL}/admin/products" style="${btnStyle}">Manage Inventory Catalog &rarr;</a>
             </td>
           </tr>
         </table>
@@ -1418,7 +1418,7 @@ export const sendLowStockAlert = async (email, name, product) => {
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${API_URL}/products/${product._id}" style="${btnStyle}">Reserve Your Catch &rarr;</a>
+              <a href="${FRONTEND_URL}/products/${product._id}" style="${btnStyle}">Reserve Your Catch &rarr;</a>
             </td>
           </tr>
         </table>
@@ -1542,7 +1542,7 @@ export const sendMarketingPromoEmail = async (email, name, promoData) => {
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td align="center" style="${btnWrapperStyle}">
-              <a href="${ctaLink || API_URL}" style="${btnStyle}">${ctaText || 'Shop Fresh Catch'} &rarr;</a>
+              <a href="${ctaLink || FRONTEND_URL}" style="${btnStyle}">${ctaText || 'Shop Fresh Catch'} &rarr;</a>
             </td>
           </tr>
         </table>
@@ -1576,7 +1576,7 @@ export const sendBatchMarketingEmails = async (users, subjectOrPromoData, messag
         subtitle: "SeaBite Fresh Coastal Catch",
         description: message || "",
         ctaText: "Shop Fresh Catch",
-        ctaLink: "https://seabite.co.in/products"
+        ctaLink: `${FRONTEND_URL}/products`
       };
 
   for (const user of users) {

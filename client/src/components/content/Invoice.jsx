@@ -44,7 +44,7 @@ export default function Invoice({ order, type = "invoice" }) {
               <p className="inv-addr-company">SeaBite Seafoods Pvt. Ltd.</p>
               <p>West Godavari, Andhra Pradesh — 534002</p>
               <p>GSTIN: 37AAHCS5226E1ZA</p>
-              <p>support@seabite.co.in</p>
+              <p>support@seabite.live</p>
             </div>
           </div>
 
@@ -58,7 +58,7 @@ export default function Invoice({ order, type = "invoice" }) {
             <p className="inv-doc-time">{timeStr} IST</p>
             <div className="inv-qr">
               <img
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=https://seabite.co.in/orders/${order.orderId}`}
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=https://www.seabite.live/orders/${order.orderId}`}
                 alt="Track order"
               />
               <p className="inv-qr-label">Scan to track</p>
@@ -256,7 +256,7 @@ export default function Invoice({ order, type = "invoice" }) {
 
           <div className="inv-footer-right">
             <p className="inv-footer-quote">"Taste the Excellence of the Ocean."</p>
-            <p className="inv-footer-url">www.seabite.co.in</p>
+            <p className="inv-footer-url">www.seabite.live</p>
           </div>
         </div>
 

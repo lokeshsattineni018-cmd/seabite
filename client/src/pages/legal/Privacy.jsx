@@ -58,7 +58,7 @@ export default function Privacy() {
       <Helmet>
         <title>Privacy Policy | SeaBite</title>
         <meta name="description" content="SeaBite's privacy policy. We collect only essential data, never sell your information, and use industry-standard encryption to protect your details." />
-        <link rel="canonical" href="https://seabite.co.in/privacy" />
+        <link rel="canonical" href="https://www.seabite.live/privacy" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Privacy Policy | SeaBite" />
       </Helmet>

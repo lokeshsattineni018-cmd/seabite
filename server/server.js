@@ -102,13 +102,26 @@ const __dirname = path.dirname(__filename);
 /* --- 2. SECURITY & PROXY --- */
 app.set("trust proxy", 1);
 
-const allowedOrigins = [
-  "https://seabite.co.in",
-  "https://www.seabite.co.in",
-  "http://localhost:5173",
-  "http://127.0.0.1:5173",
-  "https://seabite-server.vercel.app"
-];
+const envOrigins = (process.env.CORS_ORIGINS || "")
+  .split(",")
+  .map((o) => o.trim().replace(/\/$/, ""))
+  .filter((o) => o && o !== "*");
+
+const frontendOrigin = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.trim().replace(/\/$/, "")
+  : null;
+
+const allowedOrigins = Array.from(
+  new Set([
+    "https://www.seabite.live",
+    "https://seabite.live",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://seabite-server.vercel.app",
+    ...(frontendOrigin && frontendOrigin !== "*" ? [frontendOrigin] : []),
+    ...envOrigins,
+  ])
+);
 
 // 🟢 [THE WATCHTOWER] High-Visibility Request Sentinel
 app.use((req, res, next) => {
